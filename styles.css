@@ -1,0 +1,276 @@
+/* styles.css */
+
+/* Core tokens */
+:root {
+  --txm-bg: #05070b;
+  --txm-bg-alt: #0b0f18;
+  --txm-surface: #111827;
+  --txm-border: #1f2937;
+  --txm-accent: #38bdf8;
+  --txm-accent-soft: rgba(56, 189, 248, 0.15);
+  --txm-text: #e5e7eb;
+  --txm-muted: #9ca3af;
+  --txm-danger: #f97373;
+  --txm-radius: 10px;
+  --txm-radius-pill: 999px;
+  --txm-shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+  --txm-font-main: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
+  --txm-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* Global reset-ish */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #020617 0, #020617 40%, #020617 100%);
+  color: var(--txm-text);
+  font-family: var(--txm-font-main);
+}
+
+body {
+  line-height: 1.6;
+}
+
+/* Layout */
+.txm-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: rgba(3, 7, 18, 0.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--txm-border);
+}
+
+.txm-logo {
+  font-family: var(--txm-font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--txm-accent);
+}
+
+.txm-nav a {
+  margin-left: 1rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: var(--txm-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.txm-nav a:hover {
+  color: var(--txm-accent);
+}
+
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+/* Sections */
+.txm-section {
+  margin: 3rem 0;
+  padding: 2rem;
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.85));
+  border-radius: var(--txm-radius);
+  border: 1px solid var(--txm-border);
+  box-shadow: var(--txm-shadow-soft);
+}
+
+.txm-section h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.4rem;
+}
+
+.txm-section p {
+  margin-top: 0.25rem;
+  color: var(--txm-muted);
+}
+
+/* Hero */
+.txm-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+  gap: 2rem;
+  align-items: center;
+}
+
+.txm-hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.txm-hero p {
+  font-size: 1rem;
+  color: var(--txm-muted);
+}
+
+.txm-hero-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.txm-hero-actions button {
+  border-radius: var(--txm-radius-pill);
+  border: 1px solid var(--txm-accent);
+  background: var(--txm-accent-soft);
+  color: var(--txm-text);
+  padding: 0.55rem 1.4rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+}
+
+.txm-hero-actions button:nth-child(2) {
+  border-color: var(--txm-border);
+  background: transparent;
+}
+
+.txm-hero-actions button:hover {
+  background: var(--txm-accent);
+  color: #020617;
+}
+
+/* Sigil strip */
+.txm-sigil-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  border-radius: var(--txm-radius);
+  background: radial-gradient(circle at top, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7));
+  border: 1px solid var(--txm-border);
+  font-family: var(--txm-font-mono);
+  font-size: 0.85rem;
+  justify-content: flex-end;
+}
+
+.txm-sigil-strip span {
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--txm-radius-pill);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  color: var(--txm-muted);
+}
+
+/* Blocks */
+.txm-block {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--txm-border);
+}
+
+.txm-block h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+/* Grid / cards */
+.txm-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.txm-card {
+  padding: 1rem;
+  border-radius: var(--txm-radius);
+  border: 1px solid var(--txm-border);
+  background: rgba(15, 23, 42, 0.9);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, border-color 0.12s ease-out;
+}
+
+.txm-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+  border-color: var(--txm-accent);
+}
+
+.txm-card-sigil {
+  font-family: var(--txm-font-mono);
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+  color: var(--txm-accent);
+}
+
+.txm-card-role {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--txm-muted);
+}
+
+.txm-card-doctrine {
+  margin: 0.35rem 0 0;
+  font-size: 0.8rem;
+  color: var(--txm-text);
+}
+
+/* Circle of Life grid */
+.txm-circle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.txm-circle-phase {
+  text-align: center;
+  padding: 0.75rem;
+  border-radius: var(--txm-radius);
+  border: 1px dashed var(--txm-border);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.txm-circle-phase span {
+  display: block;
+  font-size: 1.4rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Lists */
+.txm-list {
+  margin-top: 0.75rem;
+  padding-left: 1.1rem;
+  color: var(--txm-muted);
+}
+
+/* Footer */
+.txm-footer {
+  border-top: 1px solid var(--txm-border);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--txm-muted);
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .txm-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .txm-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .txm-nav a {
+    margin-left: 0.5rem;
+  }
+}
